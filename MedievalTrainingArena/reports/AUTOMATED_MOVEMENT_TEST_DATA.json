@@ -1,0 +1,368 @@
+{
+  "metadata": {
+    "project": "MedievalTrainingArena",
+    "testedAt": "2026-12-04",
+    "url": "http://localhost:5173/",
+    "browserTool": "Playwright browser integration",
+    "pageId": "a3412a29-8228-4a08-8ea4-323ec58121c9",
+    "existingSharedPageReused": true,
+    "browserRestarted": false,
+    "viewportCssPixels": [750, 342],
+    "armRigDuringControlTests": false,
+    "inputModuleRead": "/src/controls/characterInput.ts?t=1796385530475",
+    "measurementNote": "An initial import without Vite's active ?t= query addressed a separate module instance; its zero values were discarded. The gesture suite was rerun against the app-loaded module above."
+  },
+  "rightHandTouchpad": {
+    "dom": {
+      "ariaLabel": "Right hand and weapon touchpad",
+      "rectCssPixels": [476, 148, 250, 170],
+      "gestureStart": [601, 233],
+      "touchAction": "none"
+    },
+    "pointerEventTotals": {
+      "pointerdown": 10,
+      "pointermove": 55,
+      "pointerup": 10,
+      "pointercancel": 0,
+      "pointerId": 1,
+      "pointerType": "mouse",
+      "downAndUpReceivedForEveryGesture": true
+    },
+    "sampleFormat": {
+      "input": "[handX, handY, handVelocityX, handVelocityY, handActive]",
+      "timestamps": "ISO-8601 UTC",
+      "preDownDuringAfter": "Samples taken before gesture, after down handler, during drag, and after release."
+    },
+    "gestures": [
+      {
+        "name": "right",
+        "deltaPixels": [42, 0],
+        "speed": "slow",
+        "pointerMoves": 6,
+        "pre": {"timestamp": "2026-12-04T16:08:18.484Z", "input": [-0.068, 0, 0, 0, false]},
+        "down": {"timestamp": "2026-12-04T16:08:18.516Z", "input": [-0.068, 0, 0, 0, true]},
+        "during": {"timestamp": "2026-12-04T16:08:19.185Z", "input": [0.1, 0, 1.0197, 0, true]},
+        "after": {"timestamp": "2026-12-04T16:08:19.282Z", "input": [0.1, 0, 0, 0, false]}
+      },
+      {
+        "name": "left",
+        "deltaPixels": [-42, 0],
+        "speed": "fast",
+        "pointerMoves": 5,
+        "pre": {"timestamp": "2026-12-04T16:08:19.348Z", "input": [0.1, 0, 0, 0, false]},
+        "down": {"timestamp": "2026-12-04T16:08:19.381Z", "input": [0.1, 0, 0, 0, true]},
+        "during": {"timestamp": "2026-12-04T16:08:19.453Z", "input": [-0.068, 0, -3, 0, true]},
+        "after": {"timestamp": "2026-12-04T16:08:19.549Z", "input": [-0.068, 0, 0, 0, false]}
+      },
+      {
+        "name": "up",
+        "deltaPixels": [0, -34],
+        "speed": "fast",
+        "pointerMoves": 5,
+        "pre": {"timestamp": "2026-12-04T16:08:19.615Z", "input": [-0.068, 0, 0, 0, false]},
+        "down": {"timestamp": "2026-12-04T16:08:19.648Z", "input": [-0.068, 0, 0, 0, true]},
+        "during": {"timestamp": "2026-12-04T16:08:19.720Z", "input": [-0.068, 0.136, 0, 3, true]},
+        "after": {"timestamp": "2026-12-04T16:08:19.815Z", "input": [-0.068, 0.136, 0, 0, false]}
+      },
+      {
+        "name": "down",
+        "deltaPixels": [0, 34],
+        "speed": "slow",
+        "pointerMoves": 6,
+        "pre": {"timestamp": "2026-12-04T16:08:19.882Z", "input": [-0.068, 0.136, 0, 0, false]},
+        "down": {"timestamp": "2026-12-04T16:08:19.915Z", "input": [-0.068, 0.136, 0, 0, true]},
+        "during": {"timestamp": "2026-12-04T16:08:20.583Z", "input": [-0.068, 0, 0, -0.8642, true]},
+        "after": {"timestamp": "2026-12-04T16:08:20.681Z", "input": [-0.068, 0, 0, 0, false]}
+      },
+      {
+        "name": "up-right",
+        "deltaPixels": [35, -30],
+        "speed": "fast",
+        "pointerMoves": 5,
+        "pre": {"timestamp": "2026-12-04T16:08:20.752Z", "input": [-0.068, 0, 0, 0, false]},
+        "down": {"timestamp": "2026-12-04T16:08:20.782Z", "input": [-0.068, 0, 0, 0, true]},
+        "during": {"timestamp": "2026-12-04T16:08:20.853Z", "input": [0.072, 0.12, 3, 3, true]},
+        "after": {"timestamp": "2026-12-04T16:08:20.948Z", "input": [0.072, 0.12, 0, 0, false]}
+      },
+      {
+        "name": "down-right",
+        "deltaPixels": [35, 30],
+        "speed": "slow",
+        "pointerMoves": 6,
+        "pre": {"timestamp": "2026-12-04T16:08:21.016Z", "input": [0.072, 0.12, 0, 0, false]},
+        "down": {"timestamp": "2026-12-04T16:08:21.049Z", "input": [0.072, 0.12, 0, 0, true]},
+        "during": {"timestamp": "2026-12-04T16:08:21.719Z", "input": [0.212, 0, 0.8576, -0.7351, true]},
+        "after": {"timestamp": "2026-12-04T16:08:21.816Z", "input": [0.212, 0, 0, 0, false]}
+      },
+      {
+        "name": "down-left",
+        "deltaPixels": [-35, 30],
+        "speed": "fast",
+        "pointerMoves": 5,
+        "pre": {"timestamp": "2026-12-04T16:08:21.890Z", "input": [0.212, 0, 0, 0, false]},
+        "down": {"timestamp": "2026-12-04T16:08:21.931Z", "input": [0.212, 0, 0, 0, true]},
+        "during": {"timestamp": "2026-12-04T16:08:22.020Z", "input": [0.072, -0.12, -3, -3, true]},
+        "after": {"timestamp": "2026-12-04T16:08:22.131Z", "input": [0.072, -0.12, 0, 0, false]}
+      },
+      {
+        "name": "up-left",
+        "deltaPixels": [-35, -30],
+        "speed": "slow",
+        "pointerMoves": 6,
+        "pre": {"timestamp": "2026-12-04T16:08:22.202Z", "input": [0.072, -0.12, 0, 0, false]},
+        "down": {"timestamp": "2026-12-04T16:08:22.231Z", "input": [0.072, -0.12, 0, 0, true]},
+        "during": {"timestamp": "2026-12-04T16:08:22.897Z", "input": [-0.068, 0, -0.8023, 0.6877, true]},
+        "after": {"timestamp": "2026-12-04T16:08:22.998Z", "input": [-0.068, 0, 0, 0, false]}
+      },
+      {
+        "name": "short-right",
+        "deltaPixels": [8, 0],
+        "speed": "fast",
+        "pointerMoves": 5,
+        "pre": {"timestamp": "2026-12-04T16:08:23.081Z", "input": [-0.068, 0, 0, 0, false]},
+        "down": {"timestamp": "2026-12-04T16:08:23.115Z", "input": [-0.068, 0, 0, 0, true]},
+        "during": {"timestamp": "2026-12-04T16:08:23.219Z", "input": [-0.036, 0, 1.8935, 0, true]},
+        "after": {"timestamp": "2026-12-04T16:08:23.315Z", "input": [-0.036, 0, 0, 0, false]}
+      },
+      {
+        "name": "long-left",
+        "deltaPixels": [-65, 0],
+        "speed": "slow",
+        "pointerMoves": 6,
+        "pre": {"timestamp": "2026-12-04T16:08:23.398Z", "input": [-0.036, 0, 0, 0, false]},
+        "down": {"timestamp": "2026-12-04T16:08:23.432Z", "input": [-0.036, 0, 0, 0, true]},
+        "during": {"timestamp": "2026-12-04T16:08:24.120Z", "input": [-0.296, 0, -1.6288, 0, true]},
+        "after": {"timestamp": "2026-12-04T16:08:24.231Z", "input": [-0.296, 0, 0, 0, false]}
+      }
+    ],
+    "separateArmDiagnostic": {
+      "armRigVisible": false,
+      "method": "Temporary in-memory diagnostic in RangerCharacter captured handBase, computed target, actual post-IK bone position, rotations, and reach bounds. Source file was backed up and restored byte-for-byte.",
+      "samples": [
+        {
+          "timestamp": "2026-12-04T16:13:11.788Z",
+          "phase": "resting target after previous long-left input; pointer released",
+          "input": [-0.296, 0, false],
+          "player": [2, 0, 0],
+          "handBase": [1.7239, 0.932, -0.154],
+          "target": [1.6529, 0.932, -0.154],
+          "upperArm": [1.8273, 1.3733, -0.1015],
+          "elbow": [1.76, 1.1453, -0.1827],
+          "handActual": [1.6529, 0.932, -0.154],
+          "rotations": {
+            "upperarm_r": [-0.1796, -0.1374, 0.96, 0.1653],
+            "lowerarm_r": [-0.017, 0.0655, 0.9713, 0.2282],
+            "hand_r": [0.0098, 0.1797, 0.9662, 0.1848]
+          },
+          "reach": {
+            "upperLength": 0.2511,
+            "lowerLength": 0.2404,
+            "requestedDistance": 0.4773,
+            "minReach": 0.0157,
+            "maxReach": 0.4865,
+            "clampedDistance": 0.4773,
+            "achievedDistance": 0.4773,
+            "targetError": 0,
+            "wasClamped": false
+          }
+        },
+        {
+          "timestamp": "2026-12-04T16:13:24.870Z",
+          "phase": "rightward diagnostic drag, pointer active",
+          "input": [0.024, 0, true],
+          "player": [2, 0, 0],
+          "handBase": [1.721, 0.9294, -0.149],
+          "target": [1.7268, 0.9294, -0.149],
+          "upperArm": [1.8315, 1.3711, -0.1206],
+          "elbow": [1.7813, 1.1498, -0.2281],
+          "handActual": [1.7268, 0.9294, -0.149],
+          "rotations": {
+            "upperarm_r": [-0.2109, -0.193, 0.9467, 0.1486],
+            "lowerarm_r": [-0.0041, 0.1685, 0.9789, 0.1153],
+            "hand_r": [0.0141, 0.282, 0.9567, 0.0705]
+          },
+          "reach": {
+            "upperLength": 0.2511,
+            "lowerLength": 0.2404,
+            "requestedDistance": 0.4548,
+            "minReach": 0.0157,
+            "maxReach": 0.4865,
+            "clampedDistance": 0.4548,
+            "achievedDistance": 0.4548,
+            "targetError": 0,
+            "wasClamped": false
+          }
+        },
+        {
+          "timestamp": "2026-12-04T16:13:25.188Z",
+          "phase": "same rightward diagnostic drag after pointer release",
+          "input": [0.024, 0, false],
+          "player": [2, 0, 0],
+          "handBase": [1.7278, 0.9186, -0.1327],
+          "target": [1.7336, 0.9186, -0.1327],
+          "upperArm": [1.8259, 1.3631, -0.1038],
+          "elbow": [1.7824, 1.1404, -0.2113],
+          "handActual": [1.7336, 0.9186, -0.1327],
+          "rotations": {
+            "upperarm_r": [-0.1934, -0.1983, 0.9519, 0.1312],
+            "lowerarm_r": [-0.0091, 0.1678, 0.9805, 0.102],
+            "hand_r": [0.0075, 0.2816, 0.9578, 0.0579]
+          },
+          "reach": {
+            "upperLength": 0.2511,
+            "lowerLength": 0.2404,
+            "requestedDistance": 0.455,
+            "minReach": 0.0157,
+            "maxReach": 0.4865,
+            "clampedDistance": 0.455,
+            "achievedDistance": 0.455,
+            "targetError": 0,
+            "wasClamped": false
+          }
+        },
+        {
+          "timestamp": "2026-12-04T16:13:42.418Z",
+          "phase": "upward diagnostic drag, pointer active",
+          "input": [0.024, 0.12, true],
+          "player": [2, 0, 0],
+          "handBase": [1.7225, 0.9268, -0.1451],
+          "target": [1.7475, 1.0084, -0.1451],
+          "upperArm": [1.831, 1.3692, -0.1187],
+          "elbow": [1.7942, 1.1922, -0.2929],
+          "handActual": [1.7475, 1.0084, -0.1451],
+          "rotations": {
+            "upperarm_r": [-0.2173, -0.3466, 0.8973, 0.1656],
+            "lowerarm_r": [0.0175, 0.3254, 0.939, 0.1095],
+            "hand_r": [0.042, 0.432, 0.8986, 0.0636]
+          },
+          "reach": {
+            "upperLength": 0.2511,
+            "lowerLength": 0.2404,
+            "requestedDistance": 0.3712,
+            "minReach": 0.0157,
+            "maxReach": 0.4865,
+            "clampedDistance": 0.3712,
+            "achievedDistance": 0.3712,
+            "targetError": 0,
+            "wasClamped": false
+          }
+        },
+        {
+          "timestamp": "2026-12-04T16:13:42.691Z",
+          "phase": "upward diagnostic drag after pointer release",
+          "input": [0.024, 0.12, false],
+          "target": [1.7526, 1.0005, -0.1332],
+          "handActual": [1.7526, 1.0005, -0.1332],
+          "reach": {
+            "upperLength": 0.2511,
+            "lowerLength": 0.2404,
+            "requestedDistance": 0.3714,
+            "minReach": 0.0157,
+            "maxReach": 0.4865,
+            "clampedDistance": 0.3714,
+            "achievedDistance": 0.3714,
+            "targetError": 0,
+            "wasClamped": false
+          }
+        },
+        {
+          "timestamp": "2026-12-04T16:13:42.951Z",
+          "phase": "downward diagnostic drag after pointer release; input returned to zero",
+          "input": [0.024, 0, false],
+          "target": [1.727, 0.9278, -0.1462],
+          "handActual": [1.727, 0.9278, -0.1462],
+          "reach": {
+            "upperLength": 0.2511,
+            "lowerLength": 0.2404,
+            "requestedDistance": 0.455,
+            "minReach": 0.0157,
+            "maxReach": 0.4865,
+            "clampedDistance": 0.455,
+            "achievedDistance": 0.455,
+            "targetError": 0,
+            "wasClamped": false
+          }
+        }
+      ],
+      "temporaryInstrumentation": {
+        "source": "src/components/character/RangerCharacter.tsx",
+        "backup": "C:\\Users\\KILAL\\.copilot\\session-state\\8ad23270-a14c-424a-9eed-b613f0df63e9\\files\\RangerCharacter.tsx.before-movement-diagnostics",
+        "restoredByteForByte": true,
+        "noMovementOrIKLogicChanged": true,
+        "firstInstrumentationAttemptError": "A temporary recorder called getWorldPosition on a Vector3. It was corrected before the measurements above; no later diagnostic errors were observed.",
+        "hotReloadEffect": "The separate diagnostic HMR remounted the player at [2,0,0]. These bone samples are kept separate from movement tests."
+      }
+    },
+    "separateArmRigProbe": {
+      "wasEnabledOnlyAfterControlTests": true,
+      "localStorageKey": "medieval_arena_motion_capture",
+      "sample": {
+        "input": [-0.3, 0, 0, 0, false],
+        "playerBody": [4.55, 0, 4.4],
+        "bones": {
+          "upperarm_r": {"position": [4.373, 1.365, 4.291], "quaternion": [-0.186, -0.108, 0.964, 0.158]},
+          "lowerarm_r": {"position": [4.307, 1.132, 4.224], "quaternion": [-0.027, 0.097, 0.969, 0.227]},
+          "hand_r": {"position": [4.2, 0.921, 4.266], "quaternion": [0.002, 0.211, 0.96, 0.185]},
+          "upperarm_l": {"position": [4.726, 1.356, 4.407], "quaternion": [-0.163, -0.1, 0.969, -0.157]},
+          "lowerarm_l": {"position": [4.811, 1.123, 4.371], "quaternion": [-0.2, 0.141, 0.962, -0.118]},
+          "hand_l": {"position": [4.852, 0.899, 4.448], "quaternion": [-0.221, 0.236, 0.943, -0.073]},
+          "pelvis": {"position": [4.547, 0.87, 4.314], "quaternion": [0.087, -0.116, 0.01, 0.989]},
+          "spine_01": {"position": [4.542, 0.996, 4.336], "quaternion": [0.023, -0.116, 0.003, 0.993]},
+          "spine_02": {"position": [4.541, 1.102, 4.341], "quaternion": [0.035, -0.116, 0.004, 0.992]}
+        },
+        "headBoneExactNameRecorded": false,
+        "maxFrames": 30
+      },
+      "limitations": "This probe was a distinct diagnostic phase. Its animation-driven samples are not treated as proof of touchpad response."
+    }
+  },
+  "leftHand": {
+    "touchpadFound": false,
+    "inputFieldsFound": false,
+    "domAriaLabels": ["Eight direction movement analog", "Right hand and weapon touchpad"],
+    "leftArmBonesFoundByProbe": ["upperarm_l", "lowerarm_l", "hand_l"],
+    "result": "No independent left-hand control path was present in the tested UI or CHARACTER_INPUT."
+  },
+  "bodyMovement": {
+    "armRigDuringTests": false,
+    "positionAtInitialArmProbe": [2, 0],
+    "positionBeforeBodyTests": [4.545900737951578, 4.380178702452573],
+    "unattributedPositionNote": "The player was already at the latter position before these controlled movement tests; the intervening change from [2,0] was not attributable from captured input and was excluded from pass/fail.",
+    "keyboard": [
+      {"key": "w", "inputDuring": [0, 1], "before": [4.545900737951578, 4.380178702452573], "during": [4.545900737951578, 4.950418702447208], "afterRelease": [4.545900737951578, 4.950418702447208], "timestamp": "2026-12-04T16:08:53.878Z"},
+      {"key": "s", "inputDuring": [0, -1], "before": [4.545900737951578, 4.950418702447208], "during": [4.545900737951578, 4.440118702447209], "afterRelease": [4.545900737951578, 4.440118702447209], "timestamp": "2026-12-04T16:09:03.561Z"},
+      {"key": "a", "inputDuring": [-1, 0], "before": [4.545900737951578, 4.440118702447209], "during": [4.066020737935485, 4.440118702447209], "afterRelease": [4.035960737930121, 4.440118702447209], "timestamp": "2026-12-04T16:09:03.943Z"},
+      {"key": "d", "inputDuring": [1, 0], "before": [4.035960737930121, 4.440118702447209], "during": [4.546620737935484, 4.440118702447209], "afterRelease": [4.546620737935484, 4.440118702447209], "timestamp": "2026-12-04T16:09:04.330Z"}
+    ],
+    "analogStick": [
+      {"direction": "forward", "inputDuring": [0, 0.64688], "before": [4.546620737935484, 4.440118702447209], "during": [4.546620737935484, 4.816942332575518], "afterRelease": [4.546620737935484, 4.816942332575518], "timestamp": "2026-12-04T16:09:04.709Z"},
+      {"direction": "backward", "inputDuring": [0, -0.64688], "before": [4.546620737935484, 4.816942332575518], "during": [4.546620737935484, 4.420789935317846], "afterRelease": [4.546620737935484, 4.402043359964971], "timestamp": "2026-12-04T16:09:05.201Z"},
+      {"direction": "left", "inputDuring": [-0.64688, 0], "before": [4.546620737935484, 4.402043359964971], "during": [4.189649847521055, 4.402043359964971], "afterRelease": [4.170437518753932, 4.402043359964971], "timestamp": "2026-12-04T16:09:05.729Z"},
+      {"direction": "right", "inputDuring": [0.64688, 0], "before": [4.170437518753932, 4.402043359964971], "during": [4.528136148885712, 4.402043359964971], "afterRelease": [4.546766285872013, 4.402043359964971], "timestamp": "2026-12-04T16:09:06.197Z"}
+    ],
+    "visualEvidence": "Playwright screenshots captured before movement and after W. Player world Z increased by 0.57024 while the camera tracked the character; the scene props shifted on screen. No foot-bone or balance measurement was captured."
+  },
+  "errorsAndWarnings": {
+    "applicationWarnings": [
+      "THREE.Clock is deprecated; use THREE.Timer.",
+      "PCFSoftShadowMap has been removed; PCFShadowMap is used instead."
+    ],
+    "persistentRuntimeErrorsDuringMeasuredGestures": 0,
+    "temporaryProbeError": "One TypeError occurred in the first version of the temporary recorder and was corrected before the final bone samples. It was instrumentation-only.",
+    "performanceMetrics": "No FPS/frame-time profile was collected."
+  },
+  "unverified": [
+    "Independent left-hand movement, because no left-hand control/input exists.",
+    "Weapon-to-hand attachment/follow behavior; it was not directly observable or isolated.",
+    "Foot stability, balance, and head movement; the probe did not provide the required foot data and exact head bone name was not recorded.",
+    "IK clamping beyond tested input offsets; all measured samples were within reach, but maximum input was not exercised.",
+    "Fine visual arm motion at a close character zoom; world-space bone response was measured, but a dedicated close-up render comparison was not made.",
+    "Quantitative browser frame rate/performance."
+  ],
+  "finalState": {
+    "armRig": "off",
+    "rightPadAndMovementPadVisible": true,
+    "pointerReleased": true,
+    "note": "The final live input values changed outside the timestamped control sequences after HMR; they were not used as test samples."
+  }
+}

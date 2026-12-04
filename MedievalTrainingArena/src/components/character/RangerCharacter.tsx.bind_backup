@@ -1,0 +1,216 @@
+import { useEffect, useMemo } from "react";
+import { useFrame } from "@react-three/fiber";
+import { useGLTF } from "@react-three/drei";
+import * as THREE from "three";
+import { retargetClip } from "three/examples/jsm/utils/SkeletonUtils.js";
+
+const MODEL_PATH =
+  "/models/male-ranger/RangerCharacter_Merged_Test.glb";
+
+const UAL_PATH = "/models/animations/UAL1_Standard.glb";
+
+function findSkinnedMesh(
+  scene: THREE.Object3D,
+  expectedName: string
+): THREE.SkinnedMesh | null {
+  let result: THREE.SkinnedMesh | null = null;
+
+  scene.traverse((object) => {
+    const candidate = object as THREE.SkinnedMesh;
+
+    if (candidate.isSkinnedMesh && candidate.name === expectedName) {
+      result = candidate;
+    }
+  });
+
+  return result;
+}
+
+export function RangerCharacter() {
+  const modelGLTF = useGLTF(MODEL_PATH);
+  const ualGLTF = useGLTF(UAL_PATH);
+
+  const modelScene = modelGLTF.scene;
+  const ualScene = ualGLTF.scene;
+
+  const bodyMesh = useMemo(
+    () => findSkinnedMesh(modelScene, "Male_Ranger_Body"),
+    [modelScene]
+  );
+
+  const sourceMesh = useMemo(
+    () => findSkinnedMesh(ualScene, "Mannequin_1"),
+    [ualScene]
+  );
+
+  const idleClip = useMemo(
+    () =>
+      ualGLTF.animations.find((clip) => clip.name === "Idle_Loop") ?? null,
+    [ualGLTF.animations]
+  );
+
+  const attachedMeshes = useMemo(() => {
+    if (!bodyMesh) return [];
+
+    const meshes: THREE.SkinnedMesh[] = [];
+
+    modelScene.traverse((object) => {
+      const mesh = object as THREE.SkinnedMesh;
+
+      if (mesh.isSkinnedMesh) {
+        meshes.push(mesh);
+      }
+    });
+
+    for (const mesh of meshes) {
+      if (mesh !== bodyMesh) {
+        mesh.bind(bodyMesh.skeleton, mesh.bindMatrix);
+      }
+
+      mesh.frustumCulled = false;
+      mesh.visible = true;
+    }
+
+    modelScene.updateMatrixWorld(true);
+
+    console.info("Ranger merged model loaded", {
+      skinnedMeshes: meshes.length,
+      sharedBones: bodyMesh.skeleton.bones.length,
+      sharedSkeleton: true,
+      meshNames: meshes.map((mesh) => mesh.name),
+    });
+
+    return meshes;
+  }, [modelScene, bodyMesh]);
+
+  const convertedClip = useMemo(() => {
+    if (!bodyMesh || !sourceMesh || !idleClip) {
+      console.error("Ranger assets missing", {
+        body: Boolean(bodyMesh),
+        animationSource: Boolean(sourceMesh),
+        idle: Boolean(idleClip),
+      });
+
+      return null;
+    }
+
+    try {
+      const clip = retargetClip(bodyMesh, sourceMesh, idleClip, {
+        hip: "pelvis",
+        preserveBoneMatrix: true,
+      });
+
+      bodyMesh.skeleton.pose();
+      modelScene.updateMatrixWorld(true);
+
+      console.info("Ranger retargeting result", {
+        animation: clip.name,
+        tracks: clip.tracks.length,
+        bones: bodyMesh.skeleton.bones.length,
+      });
+
+      return clip;
+    } catch (error) {
+      console.error("Ranger retargeting failed:", error);
+      return null;
+    }
+  }, [bodyMesh, sourceMesh, idleClip, modelScene]);
+
+    useEffect(() => {
+    if (!bodyMesh || attachedMeshes.length === 0) return;
+
+    modelScene.updateMatrixWorld(true);
+
+    const sceneBox = new THREE.Box3().setFromObject(modelScene);
+
+    console.log("========== RANGER VISUAL DIAGNOSTIC ==========");
+    console.log("Scene visible:", modelScene.visible);
+    console.log("Scene position:", modelScene.position.toArray());
+    console.log("Scene scale:", modelScene.scale.toArray());
+
+    console.log("Scene bounding box:", JSON.stringify({
+      min: sceneBox.min.toArray(),
+      max: sceneBox.max.toArray(),
+      size: sceneBox.getSize(new THREE.Vector3()).toArray(),
+      empty: sceneBox.isEmpty(),
+    }, null, 2));
+
+    const rows = attachedMeshes.map((mesh) => {
+      const worldPosition = mesh.getWorldPosition(new THREE.Vector3());
+      const box = new THREE.Box3().setFromObject(mesh);
+      const materials = Array.isArray(mesh.material)
+        ? mesh.material
+        : [mesh.material];
+
+      return {
+        name: mesh.name,
+        visible: mesh.visible,
+        position: mesh.position.toArray(),
+        worldPosition: worldPosition.toArray(),
+        scale: mesh.scale.toArray(),
+        boundingBoxSize: box.getSize(new THREE.Vector3()).toArray(),
+        boundingBoxEmpty: box.isEmpty(),
+        materialVisible: materials.map((m) => m.visible),
+        materialNames: materials.map((m) => m.name),
+        skeletonBones: mesh.skeleton?.bones.length,
+        usesBodySkeleton: mesh.skeleton === bodyMesh.skeleton,
+      };
+    });
+
+    console.log("MESH DETAILS:", JSON.stringify(rows, null, 2));
+
+    console.log("Body skeleton root:", bodyMesh.skeleton.bones[0]?.name);
+
+    console.log("Body skeleton first bones:", JSON.stringify(
+      bodyMesh.skeleton.bones.slice(0, 10).map((bone) => ({
+        name: bone.name,
+        position: bone.getWorldPosition(new THREE.Vector3()).toArray(),
+      })),
+      null,
+      2
+    ));
+
+    console.log("==============================================");
+  }, [modelScene, bodyMesh, attachedMeshes]);
+  const mixer = useMemo(() => {
+    if (!bodyMesh || !convertedClip) return null;
+
+    return new THREE.AnimationMixer(bodyMesh);
+  }, [bodyMesh, convertedClip]);
+
+  useEffect(() => {
+    if (!mixer || !convertedClip || !bodyMesh) return;
+
+    const action = mixer.clipAction(convertedClip);
+    action.reset();
+    action.play();
+
+    return () => {
+      action.stop();
+      mixer.stopAllAction();
+      mixer.uncacheRoot(bodyMesh);
+    };
+  }, [mixer, convertedClip, bodyMesh]);
+
+  useFrame((_, delta) => {
+    mixer?.update(Math.min(delta, 0.05));
+  });
+
+  if (
+    !bodyMesh ||
+    !sourceMesh ||
+    !convertedClip ||
+    attachedMeshes.length === 0
+  ) {
+    return null;
+  }
+
+  return (
+    <group position={[2, 0, 0]}>
+      <primitive object={modelScene} />
+    </group>
+  );
+}
+
+useGLTF.preload(MODEL_PATH);
+useGLTF.preload(UAL_PATH);

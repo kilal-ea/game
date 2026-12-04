@@ -1,0 +1,129 @@
+﻿
+RelativePath                                                                                                                  Length
+------------                                                                                                                  ------
+Modular Character Outfits - Fantasy[Standard]\Exports\FBX (Unity)\Modular Parts\Female_Peasant_Arms.fbx                       368204
+Modular Character Outfits - Fantasy[Standard]\Exports\FBX (Unity)\Modular Parts\Female_Peasant_Body.fbx                       239212
+Modular Character Outfits - Fantasy[Standard]\Exports\FBX (Unity)\Modular Parts\Female_Peasant_Feet.fbx                       228572
+Modular Character Outfits - Fantasy[Standard]\Exports\FBX (Unity)\Modular Parts\Female_Peasant_Legs.fbx                       204956
+Modular Character Outfits - Fantasy[Standard]\Exports\FBX (Unity)\Modular Parts\Female_Ranger_Acc_Pauldrons.fbx               184220
+Modular Character Outfits - Fantasy[Standard]\Exports\FBX (Unity)\Modular Parts\Female_Ranger_Arms.fbx                        500428
+Modular Character Outfits - Fantasy[Standard]\Exports\FBX (Unity)\Modular Parts\Female_Ranger_Body.fbx                        474188
+Modular Character Outfits - Fantasy[Standard]\Exports\FBX (Unity)\Modular Parts\Female_Ranger_Feet.fbx                        463884
+Modular Character Outfits - Fantasy[Standard]\Exports\FBX (Unity)\Modular Parts\Female_Ranger_Head_Hood.fbx                   234540
+Modular Character Outfits - Fantasy[Standard]\Exports\FBX (Unity)\Modular Parts\Female_Ranger_Legs.fbx                        185276
+Modular Character Outfits - Fantasy[Standard]\Exports\FBX (Unity)\Modular Parts\Male_Peasant_Arms.fbx                         368316
+Modular Character Outfits - Fantasy[Standard]\Exports\FBX (Unity)\Modular Parts\Male_Peasant_Body.fbx                         302524
+Modular Character Outfits - Fantasy[Standard]\Exports\FBX (Unity)\Modular Parts\Male_Peasant_Feet.fbx                         226316
+Modular Character Outfits - Fantasy[Standard]\Exports\FBX (Unity)\Modular Parts\Male_Peasant_Legs.fbx                         175884
+Modular Character Outfits - Fantasy[Standard]\Exports\FBX (Unity)\Modular Parts\Male_Ranger_Acc_Pauldron.fbx                  182668
+Modular Character Outfits - Fantasy[Standard]\Exports\FBX (Unity)\Modular Parts\Male_Ranger_Arms.fbx                          525548
+Modular Character Outfits - Fantasy[Standard]\Exports\FBX (Unity)\Modular Parts\Male_Ranger_Body.fbx                          478524
+Modular Character Outfits - Fantasy[Standard]\Exports\FBX (Unity)\Modular Parts\Male_Ranger_Feet_Boots.fbx                    440540
+Modular Character Outfits - Fantasy[Standard]\Exports\FBX (Unity)\Modular Parts\Male_Ranger_Head_Hood.fbx                     226940
+Modular Character Outfits - Fantasy[Standard]\Exports\FBX (Unity)\Modular Parts\Male_Ranger_Legs.fbx                          181020
+Modular Character Outfits - Fantasy[Standard]\Exports\FBX (Unity)\Outfits\Female_Peasant.fbx                                  807980
+Modular Character Outfits - Fantasy[Standard]\Exports\FBX (Unity)\Outfits\Female_Ranger.fbx                                  1657932
+Modular Character Outfits - Fantasy[Standard]\Exports\FBX (Unity)\Outfits\Male_Peasant.fbx                                    840556
+Modular Character Outfits - Fantasy[Standard]\Exports\FBX (Unity)\Outfits\Male_Ranger.fbx                                    1648444
+Modular Character Outfits - Fantasy[Standard]\Exports\glTF (Godot-Unreal)\Modular Parts\Female_Peasant_Arms.bin               327920
+Modular Character Outfits - Fantasy[Standard]\Exports\glTF (Godot-Unreal)\Modular Parts\Female_Peasant_Arms.gltf               23970
+Modular Character Outfits - Fantasy[Standard]\Exports\glTF (Godot-Unreal)\Modular Parts\Female_Peasant_Body.bin               203524
+Modular Character Outfits - Fantasy[Standard]\Exports\glTF (Godot-Unreal)\Modular Parts\Female_Peasant_Body.gltf               88739
+Modular Character Outfits - Fantasy[Standard]\Exports\glTF (Godot-Unreal)\Modular Parts\Female_Peasant_Feet.bin               140776
+Modular Character Outfits - Fantasy[Standard]\Exports\glTF (Godot-Unreal)\Modular Parts\Female_Peasant_Feet.gltf               24397
+Modular Character Outfits - Fantasy[Standard]\Exports\glTF (Godot-Unreal)\Modular Parts\Female_Peasant_Legs.bin                74376
+Modular Character Outfits - Fantasy[Standard]\Exports\glTF (Godot-Unreal)\Modular Parts\Female_Peasant_Legs.gltf               23962
+Modular Character Outfits - Fantasy[Standard]\Exports\glTF (Godot-Unreal)\Modular Parts\Female_Ranger_Acc_Pauldrons.bin        91040
+Modular Character Outfits - Fantasy[Standard]\Exports\glTF (Godot-Unreal)\Modular Parts\Female_Ranger_Acc_Pauldrons.gltf       24621
+Modular Character Outfits - Fantasy[Standard]\Exports\glTF (Godot-Unreal)\Modular Parts\Female_Ranger_Arms.bin                557480
+Modular Character Outfits - Fantasy[Standard]\Exports\glTF (Godot-Unreal)\Modular Parts\Female_Ranger_Arms.gltf                29655
+Modular Character Outfits - Fantasy[Standard]\Exports\glTF (Godot-Unreal)\Modular Parts\Female_Ranger_Body.bin                421432
+Modular Character Outfits - Fantasy[Standard]\Exports\glTF (Godot-Unreal)\Modular Parts\Female_Ranger_Body.gltf                29451
+Modular Character Outfits - Fantasy[Standard]\Exports\glTF (Godot-Unreal)\Modular Parts\Female_Ranger_Feet.bin                791720
+Modular Character Outfits - Fantasy[Standard]\Exports\glTF (Godot-Unreal)\Modular Parts\Female_Ranger_Feet.gltf                24625
+Modular Character Outfits - Fantasy[Standard]\Exports\glTF (Godot-Unreal)\Modular Parts\Female_Ranger_Head_Hood.bin           106256
+Modular Character Outfits - Fantasy[Standard]\Exports\glTF (Godot-Unreal)\Modular Parts\Female_Ranger_Head_Hood.gltf           24614
+Modular Character Outfits - Fantasy[Standard]\Exports\glTF (Godot-Unreal)\Modular Parts\Female_Ranger_Legs.bin                 74404
+Modular Character Outfits - Fantasy[Standard]\Exports\glTF (Godot-Unreal)\Modular Parts\Female_Ranger_Legs.gltf                24978
+Modular Character Outfits - Fantasy[Standard]\Exports\glTF (Godot-Unreal)\Modular Parts\Male_Peasant_Arms.bin                 274868
+Modular Character Outfits - Fantasy[Standard]\Exports\glTF (Godot-Unreal)\Modular Parts\Male_Peasant_Arms.gltf                 26703
+Modular Character Outfits - Fantasy[Standard]\Exports\glTF (Godot-Unreal)\Modular Parts\Male_Peasant_Body.bin                 219680
+Modular Character Outfits - Fantasy[Standard]\Exports\glTF (Godot-Unreal)\Modular Parts\Male_Peasant_Body.gltf                 23738
+Modular Character Outfits - Fantasy[Standard]\Exports\glTF (Godot-Unreal)\Modular Parts\Male_Peasant_Feet.bin                 139880
+Modular Character Outfits - Fantasy[Standard]\Exports\glTF (Godot-Unreal)\Modular Parts\Male_Peasant_Feet.gltf                 23740
+Modular Character Outfits - Fantasy[Standard]\Exports\glTF (Godot-Unreal)\Modular Parts\Male_Peasant_Legs.bin                  52816
+Modular Character Outfits - Fantasy[Standard]\Exports\glTF (Godot-Unreal)\Modular Parts\Male_Peasant_Legs.gltf                 23721
+Modular Character Outfits - Fantasy[Standard]\Exports\glTF (Godot-Unreal)\Modular Parts\Male_Ranger_Acc_Pauldron.bin           69200
+Modular Character Outfits - Fantasy[Standard]\Exports\glTF (Godot-Unreal)\Modular Parts\Male_Ranger_Acc_Pauldron.gltf          23314
+Modular Character Outfits - Fantasy[Standard]\Exports\glTF (Godot-Unreal)\Modular Parts\Male_Ranger_Arms.bin                  252752
+Modular Character Outfits - Fantasy[Standard]\Exports\glTF (Godot-Unreal)\Modular Parts\Male_Ranger_Arms.gltf                  26704
+Modular Character Outfits - Fantasy[Standard]\Exports\glTF (Godot-Unreal)\Modular Parts\Male_Ranger_Body.bin                  309108
+Modular Character Outfits - Fantasy[Standard]\Exports\glTF (Godot-Unreal)\Modular Parts\Male_Ranger_Body.gltf                  26865
+Modular Character Outfits - Fantasy[Standard]\Exports\glTF (Godot-Unreal)\Modular Parts\Male_Ranger_Feet_Boots.bin            710328
+Modular Character Outfits - Fantasy[Standard]\Exports\glTF (Godot-Unreal)\Modular Parts\Male_Ranger_Feet_Boots.gltf            23762
+Modular Character Outfits - Fantasy[Standard]\Exports\glTF (Godot-Unreal)\Modular Parts\Male_Ranger_Head_Hood.bin              96336
+Modular Character Outfits - Fantasy[Standard]\Exports\glTF (Godot-Unreal)\Modular Parts\Male_Ranger_Head_Hood.gltf             23737
+Modular Character Outfits - Fantasy[Standard]\Exports\glTF (Godot-Unreal)\Modular Parts\Male_Ranger_Legs.bin                   52144
+Modular Character Outfits - Fantasy[Standard]\Exports\glTF (Godot-Unreal)\Modular Parts\Male_Ranger_Legs.gltf                  23712
+Modular Character Outfits - Fantasy[Standard]\Exports\glTF (Godot-Unreal)\Modular Parts\T_Peasant_BaseColor.png              5055760
+Modular Character Outfits - Fantasy[Standard]\Exports\glTF (Godot-Unreal)\Modular Parts\T_Peasant_Normal.png                14110336
+Modular Character Outfits - Fantasy[Standard]\Exports\glTF (Godot-Unreal)\Modular Parts\T_Peasant_ORM.png                    9903835
+Modular Character Outfits - Fantasy[Standard]\Exports\glTF (Godot-Unreal)\Modular Parts\T_Ranger_BaseColor.png               6630927
+Modular Character Outfits - Fantasy[Standard]\Exports\glTF (Godot-Unreal)\Modular Parts\T_Ranger_Normal.png                 12713653
+Modular Character Outfits - Fantasy[Standard]\Exports\glTF (Godot-Unreal)\Modular Parts\T_Ranger_ORM.png                    10792085
+Modular Character Outfits - Fantasy[Standard]\Exports\glTF (Godot-Unreal)\Modular Parts\T_Regular_Female_Dark_BaseColor.png  1348542
+Modular Character Outfits - Fantasy[Standard]\Exports\glTF (Godot-Unreal)\Modular Parts\T_Regular_Female_Normal.png          3913459
+Modular Character Outfits - Fantasy[Standard]\Exports\glTF (Godot-Unreal)\Modular Parts\T_Regular_Female_Roughness.png       3274215
+Modular Character Outfits - Fantasy[Standard]\Exports\glTF (Godot-Unreal)\Modular Parts\T_Regular_Male_Dark_BaseColor.png    1316151
+Universal Animation Library[Standard]\Godot_Setup.png                                                                         499312
+Universal Animation Library[Standard]\License.txt                                                                                332
+Universal Animation Library[Standard]\README.txt                                                                                 702
+Universal Animation Library[Standard]\Unity_Setup.png                                                                         237945
+Universal Animation Library[Standard]\Unreal_Setup.png                                                                        148412
+Universal Animation Library[Standard]\Unity\UAL1_Standard.fbx                                                               23754684
+Universal Animation Library[Standard]\Unity\UAL1_Standard_RM.fbx                                                            23767852
+Universal Animation Library[Standard]\Unreal-Godot\UAL1_Standard.glb                                                         7618436
+Universal Animation Library[Standard]\Unreal-Godot\UAL1_Standard_RM.glb                                                      7620504
+Universal Base Characters[Standard]\Base Characters\Unreal-Engine-README.txt                                                     289
+Universal Base Characters[Standard]\Base Characters\Godot - UE\Superhero_Female_FullBody.bin                                  990808
+Universal Base Characters[Standard]\Base Characters\Godot - UE\Superhero_Female_FullBody.gltf                                  31656
+Universal Base Characters[Standard]\Base Characters\Godot - UE\Superhero_Male_FullBody.bin                                    720076
+Universal Base Characters[Standard]\Base Characters\Godot - UE\Superhero_Male_FullBody.gltf                                    30989
+Universal Base Characters[Standard]\Base Characters\Godot - UE\T_Eye_Brown.png                                                 35958
+Universal Base Characters[Standard]\Base Characters\Godot - UE\T_Eye_Normal.png                                                15099
+Universal Base Characters[Standard]\Base Characters\Godot - UE\T_Hair_1_BaseColor.png                                        1570376
+Universal Base Characters[Standard]\Base Characters\Godot - UE\T_Hair_1_BaseColor_png.png                                    1570376
+Universal Base Characters[Standard]\Base Characters\Godot - UE\T_Hair_1_Normal.png                                           4326126
+Universal Base Characters[Standard]\Base Characters\Godot - UE\T_Hair_2_BaseColor.png                                        1729467
+Universal Base Characters[Standard]\Base Characters\Godot - UE\T_Hair_2_BaseColor_png.png                                    1729467
+Universal Base Characters[Standard]\Base Characters\Godot - UE\T_Hair_2_Normal.png                                           4710013
+Universal Base Characters[Standard]\Base Characters\Godot - UE\T_Superhero_Female_Dark_BaseColor.png                         1319410
+Universal Base Characters[Standard]\Base Characters\Godot - UE\T_Superhero_Female_Normal.png                                 3940537
+Universal Base Characters[Standard]\Base Characters\Godot - UE\T_Superhero_Female_Roughness.png                              3277022
+Universal Base Characters[Standard]\Base Characters\Godot - UE\T_Superhero_Male_Dark.png                                     1384380
+Universal Base Characters[Standard]\Base Characters\Godot - UE\T_Superhero_Male_Normal.png                                   4252937
+Universal Base Characters[Standard]\Base Characters\Godot - UE\T_Superhero_Male_Roughness.png                                3152049
+Universal Base Characters[Standard]\Base Characters\Textures\T_Eye_Brown.png                                                   35958
+Universal Base Characters[Standard]\Base Characters\Textures\T_Eye_Normal.png                                                  15097
+Universal Base Characters[Standard]\Base Characters\Textures\T_Hair_1_BaseColor.png                                          1570376
+Universal Base Characters[Standard]\Base Characters\Textures\T_Hair_1_Normal.png                                             3770683
+Universal Base Characters[Standard]\Base Characters\Textures\T_Hair_2_BaseColor.png                                          1729467
+Universal Base Characters[Standard]\Base Characters\Textures\T_Hair_2_Normal.png                                             4109628
+Universal Base Characters[Standard]\Base Characters\Textures\T_Superhero_Female_Dark_BaseColor.png                           1319410
+Universal Base Characters[Standard]\Base Characters\Textures\T_Superhero_Female_Light_BaseColor.png                          1317541
+Universal Base Characters[Standard]\Base Characters\Textures\T_Superhero_Female_Normal.png                                   3420584
+Universal Base Characters[Standard]\Base Characters\Textures\T_Superhero_Female_Roughness.png                                1997719
+Universal Base Characters[Standard]\Base Characters\Textures\T_Superhero_Male_Dark.png                                       1384380
+Universal Base Characters[Standard]\Base Characters\Textures\T_Superhero_Male_Ligh.png                                       1389170
+Universal Base Characters[Standard]\Base Characters\Textures\T_Superhero_Male_Normal.png                                     3687166
+Universal Base Characters[Standard]\Base Characters\Textures\T_Superhero_Male_Roughness.png                                  1912686
+Universal Base Characters[Standard]\Base Characters\Textures\Normals Unity - Godot\T_Eye_Normal.png                            15099
+Universal Base Characters[Standard]\Base Characters\Textures\Normals Unity - Godot\T_Hair_1_Normal.png                       4326126
+Universal Base Characters[Standard]\Base Characters\Textures\Normals Unity - Godot\T_Hair_2_Normal.png                       4710013
+Universal Base Characters[Standard]\Base Characters\Textures\Normals Unity - Godot\T_Superhero_Female_Normal.png             3940537
+Universal Base Characters[Standard]\Base Characters\Textures\Normals Unity - Godot\T_Superhero_Male_Normal.png               4252937
+Universal Base Characters[Standard]\Base Characters\Unity\Superhero_Female_FullBody.fbx                                      1006508
+Universal Base Characters[Standard]\Base Characters\Unity\Superhero_Male_FullBody.fbx                                         826876
+
+
+

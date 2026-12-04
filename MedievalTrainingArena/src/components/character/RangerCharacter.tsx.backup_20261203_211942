@@ -1,0 +1,176 @@
+import { useEffect, useMemo } from "react";
+import { useFrame } from "@react-three/fiber";
+import { useGLTF } from "@react-three/drei";
+import * as THREE from "three";
+import { retargetClip } from "three/examples/jsm/utils/SkeletonUtils.js";
+
+const BASE = "/models/male-ranger/";
+const BODY_PATH = BASE + "Male_Ranger_Body.gltf";
+const ARMS_PATH = BASE + "Male_Ranger_Arms.gltf";
+const LEGS_PATH = BASE + "Male_Ranger_Legs.gltf";
+const BOOTS_PATH = BASE + "Male_Ranger_Feet_Boots.gltf";
+const HEAD_PATH = BASE + "Male_Ranger_Head_Hood.gltf";
+const PAULDRON_PATH = BASE + "Male_Ranger_Acc_Pauldron.gltf";
+const UAL_PATH = "/models/animations/UAL1_Standard.glb";
+
+function findSkinnedMesh(
+  scene: THREE.Object3D,
+  expectedName: string
+): THREE.SkinnedMesh | null {
+  let result: THREE.SkinnedMesh | null = null;
+
+  scene.traverse((object) => {
+    const candidate = object as THREE.SkinnedMesh;
+
+    if (candidate.isSkinnedMesh && candidate.name === expectedName) {
+      result = candidate;
+    }
+  });
+
+  return result;
+}
+
+export function RangerCharacter() {
+  const bodyGLTF = useGLTF(BODY_PATH);
+  const armsGLTF = useGLTF(ARMS_PATH);
+  const legsGLTF = useGLTF(LEGS_PATH);
+  const bootsGLTF = useGLTF(BOOTS_PATH);
+  const headGLTF = useGLTF(HEAD_PATH);
+  const pauldronGLTF = useGLTF(PAULDRON_PATH);
+  const ualGLTF = useGLTF(UAL_PATH);
+
+  const bodyScene = bodyGLTF.scene;
+  const ualScene = ualGLTF.scene;
+
+  const bodyMesh = useMemo(
+    () => findSkinnedMesh(bodyScene, "Male_Ranger_Body"),
+    [bodyScene]
+  );
+
+  const sourceMesh = useMemo(
+    () => findSkinnedMesh(ualScene, "Mannequin_1"),
+    [ualScene]
+  );
+
+  const idleClip = useMemo(
+    () =>
+      ualGLTF.animations.find((clip) => clip.name === "Idle_Loop") ?? null,
+    [ualGLTF.animations]
+  );
+
+  const partScenes = useMemo(() => {
+    if (!bodyMesh) return [];
+
+    const scenes = [
+      armsGLTF.scene,
+      legsGLTF.scene,
+      bootsGLTF.scene,
+      headGLTF.scene,
+      pauldronGLTF.scene,
+    ];
+
+    for (const scene of scenes) {
+      scene.traverse((object) => {
+        const mesh = object as THREE.SkinnedMesh;
+
+        if (!mesh.isSkinnedMesh) return;
+
+        mesh.bind(bodyMesh.skeleton, mesh.bindMatrix);
+        mesh.frustumCulled = false;
+        mesh.visible = true;
+      });
+
+      scene.updateMatrixWorld(true);
+    }
+
+    console.info("Ranger parts attached to shared skeleton", {
+      parts: scenes.length,
+      sharedBones: bodyMesh.skeleton.bones.length,
+    });
+
+    return scenes;
+  }, [
+    bodyMesh,
+    armsGLTF.scene,
+    legsGLTF.scene,
+    bootsGLTF.scene,
+    headGLTF.scene,
+    pauldronGLTF.scene,
+  ]);
+
+  const convertedClip = useMemo(() => {
+    if (!bodyMesh || !sourceMesh || !idleClip) {
+      console.error("Ranger assets missing", {
+        body: Boolean(bodyMesh),
+        animationSource: Boolean(sourceMesh),
+        idle: Boolean(idleClip),
+      });
+      return null;
+    }
+
+    try {
+      const clip = retargetClip(bodyMesh, sourceMesh, idleClip, {
+        hip: "pelvis",
+        preserveBoneMatrix: true,
+      });
+
+      bodyMesh.skeleton.pose();
+      bodyMesh.updateMatrixWorld(true);
+
+      console.info("Ranger retargeting result", {
+        animation: clip.name,
+        tracks: clip.tracks.length,
+        bones: bodyMesh.skeleton.bones.length,
+      });
+
+      return clip;
+    } catch (error) {
+      console.error("Ranger retargeting failed:", error);
+      return null;
+    }
+  }, [bodyMesh, sourceMesh, idleClip]);
+
+  const mixer = useMemo(() => {
+    if (!bodyMesh || !convertedClip) return null;
+    return new THREE.AnimationMixer(bodyMesh);
+  }, [bodyMesh, convertedClip]);
+
+  useEffect(() => {
+    if (!mixer || !convertedClip || !bodyMesh) return;
+
+    const action = mixer.clipAction(convertedClip);
+    action.reset();
+    action.play();
+
+    return () => {
+      action.stop();
+      mixer.stopAllAction();
+      mixer.uncacheRoot(bodyMesh);
+    };
+  }, [mixer, convertedClip, bodyMesh]);
+
+  useFrame((_, delta) => {
+    mixer?.update(Math.min(delta, 0.05));
+  });
+
+  if (!bodyMesh || !sourceMesh || !convertedClip || partScenes.length !== 5) {
+    return null;
+  }
+
+  return (
+    <group position={[2, 0, 0]}>
+      <primitive object={bodyScene} />
+      {partScenes.map((scene, index) => (
+        <primitive key={index} object={scene} />
+      ))}
+    </group>
+  );
+}
+
+useGLTF.preload(BODY_PATH);
+useGLTF.preload(ARMS_PATH);
+useGLTF.preload(LEGS_PATH);
+useGLTF.preload(BOOTS_PATH);
+useGLTF.preload(HEAD_PATH);
+useGLTF.preload(PAULDRON_PATH);
+useGLTF.preload(UAL_PATH);

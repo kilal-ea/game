@@ -1,0 +1,49 @@
+﻿import { useRef } from "react";
+import { OrbitControls } from "@react-three/drei";
+import { useFrame, useThree } from "@react-three/fiber";
+import * as THREE from "three";
+import { SCENE_CONFIG } from "@/config/sceneConfig";
+import { CHARACTER_INPUT } from "@/controls/characterInput";
+
+export function CameraRig({ enabled }: { enabled: boolean }) {
+  const { camera } = useThree();
+  const controlsRef = useRef<any>(null);
+  const { camera: cameraConfig } = SCENE_CONFIG;
+
+  useFrame(() => {
+    const controls = controlsRef.current;
+    if (!controls) return;
+
+    const nextTarget = new THREE.Vector3(
+      CHARACTER_INPUT.playerX,
+      1,
+      CHARACTER_INPUT.playerZ,
+    );
+    const shift = nextTarget.sub(controls.target);
+
+    if (shift.lengthSq() > 1e-10) {
+      camera.position.add(shift);
+      controls.target.add(shift);
+      controls.update();
+    }
+  });
+
+  return (
+    <OrbitControls
+      ref={controlsRef}
+      makeDefault
+      enabled={enabled}
+      enableDamping
+      dampingFactor={0.08}
+      target={[2, 1, 0]}
+      minDistance={cameraConfig.minDistance}
+      maxDistance={cameraConfig.maxDistance}
+      minPolarAngle={0.15}
+      maxPolarAngle={cameraConfig.maxPolarAngle}
+      enablePan={false}
+      enableRotate={enabled}
+      enableZoom={false}
+      rotateSpeed={0.7}
+    />
+  );
+}

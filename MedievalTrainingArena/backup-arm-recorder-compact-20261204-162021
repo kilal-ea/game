@@ -1,0 +1,249 @@
+﻿import { useRef } from "react";
+import { Html } from "@react-three/drei";
+import { useFrame } from "@react-three/fiber";
+import * as THREE from "three";
+import type { SkinnedMesh } from "three";
+import { CHARACTER_INPUT } from "@/controls/characterInput";
+
+interface ArmRigProbeProps {
+  bodyMesh: SkinnedMesh;
+}
+
+type BoneSnapshot = {
+  name: string;
+  position: [number, number, number];
+  rotation: [number, number, number, number];
+};
+
+type MotionSnapshot = {
+  time: number;
+  reason: string;
+  touchpad: {
+    x: number;
+    y: number;
+    velocityX: number;
+    velocityY: number;
+    active: boolean;
+  };
+  bones: BoneSnapshot[];
+};
+
+export function ArmRigProbe({ bodyMesh }: ArmRigProbeProps) {
+  const output = useRef<HTMLPreElement>(null);
+  const status = useRef<HTMLSpanElement>(null);
+  const count = useRef<HTMLSpanElement>(null);
+
+  const elapsed = useRef(0);
+  const startedAt = useRef<number | null>(null);
+
+  const previous = useRef(
+    new Map<string, {
+      position: THREE.Vector3;
+      rotation: THREE.Quaternion;
+    }>()
+  );
+
+  const snapshots = useRef<MotionSnapshot[]>([]);
+
+  useFrame((_, delta) => {
+    elapsed.current += delta;
+
+    if (elapsed.current < 0.1) return;
+    elapsed.current = 0;
+
+    const skeleton = bodyMesh.skeleton;
+    const bones: BoneSnapshot[] = [];
+    let changed = previous.current.size === 0;
+
+    for (const bone of skeleton.bones) {
+      bone.updateWorldMatrix(true, false);
+
+      const position = bone.getWorldPosition(new THREE.Vector3());
+      const rotation = bone.getWorldQuaternion(new THREE.Quaternion());
+
+      const old = previous.current.get(bone.name);
+
+      if (
+        old &&
+        (
+          old.position.distanceTo(position) > 0.008 ||
+          old.rotation.angleTo(rotation) > 0.04
+        )
+      ) {
+        changed = true;
+      }
+
+      previous.current.set(bone.name, {
+        position: position.clone(),
+        rotation: rotation.clone(),
+      });
+
+      bones.push({
+        name: bone.name,
+        position: [
+          Number(position.x.toFixed(4)),
+          Number(position.y.toFixed(4)),
+          Number(position.z.toFixed(4)),
+        ],
+        rotation: [
+          Number(rotation.x.toFixed(4)),
+          Number(rotation.y.toFixed(4)),
+          Number(rotation.z.toFixed(4)),
+          Number(rotation.w.toFixed(4)),
+        ],
+      });
+    }
+
+    if (!changed) return;
+
+    const now = performance.now();
+
+    if (startedAt.current === null) {
+      startedAt.current = now;
+    }
+
+    const snapshot: MotionSnapshot = {
+      time: Number(((now - startedAt.current) / 1000).toFixed(2)),
+      reason: previous.current.size === skeleton.bones.length
+        ? "BODY_OR_ARM_MOVEMENT"
+        : "INITIAL",
+      touchpad: {
+        x: Number(CHARACTER_INPUT.handX.toFixed(3)),
+        y: Number(CHARACTER_INPUT.handY.toFixed(3)),
+        velocityX: Number(CHARACTER_INPUT.handVelocityX.toFixed(3)),
+        velocityY: Number(CHARACTER_INPUT.handVelocityY.toFixed(3)),
+        active: CHARACTER_INPUT.handActive,
+      },
+      bones,
+    };
+
+    snapshots.current.push(snapshot);
+
+    if (snapshots.current.length > 200) {
+      snapshots.current.shift();
+    }
+
+    if (count.current) {
+      count.current.textContent = String(snapshots.current.length);
+    }
+
+    if (status.current) {
+      status.current.textContent = "MOTION RECORDED";
+    }
+
+    if (output.current) {
+      const important = bones.filter((bone) =>
+        /clavicle|upperarm|lowerarm|hand|spine|pelvis|thigh|calf|foot|head/i.test(bone.name)
+      );
+
+      output.current.textContent = important.map((bone) =>
+        `${bone.name}: P(${bone.position.join(", ")})`
+      ).join("\n");
+    }
+  });
+
+  const copyAll = async () => {
+    try {
+      await navigator.clipboard.writeText(
+        JSON.stringify({
+          type: "MEDIEVAL_TRAINING_ARENA_MOTION_CAPTURE",
+          totalSnapshots: snapshots.current.length,
+          snapshots: snapshots.current,
+        }, null, 2)
+      );
+
+      if (status.current) {
+        status.current.textContent = "COPIED SUCCESSFULLY";
+      }
+    } catch {
+      if (status.current) {
+        status.current.textContent = "COPY FAILED - CHECK BROWSER PERMISSION";
+      }
+    }
+  };
+
+  const clearAll = () => {
+    snapshots.current = [];
+
+    if (count.current) count.current.textContent = "0";
+    if (status.current) status.current.textContent = "RECORDING...";
+  };
+
+  return (
+    <Html fullscreen>
+      <div
+        style={{
+          position: "absolute",
+          top: 8,
+          left: 8,
+          width: 430,
+          maxWidth: "calc(100vw - 24px)",
+          padding: 10,
+          color: "#a7f3d0",
+          background: "rgba(0,0,0,.88)",
+          border: "1px solid rgba(167,243,208,.35)",
+          borderRadius: 8,
+          fontFamily: "monospace",
+          fontSize: 11,
+          pointerEvents: "auto",
+          zIndex: 9999,
+        }}
+      >
+        <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
+          <strong>ARM RIG AUTO RECORDER</strong>
+          <span>Frames: <span ref={count}>0</span>/200</span>
+        </div>
+
+        <div style={{ display: "flex", gap: 8, marginTop: 9 }}>
+          <button
+            onClick={copyAll}
+            style={{
+              padding: "7px 13px",
+              cursor: "pointer",
+              background: "#166534",
+              color: "white",
+              border: 0,
+              borderRadius: 5,
+              fontWeight: 700,
+            }}
+          >
+            COPY ALL
+          </button>
+
+          <button
+            onClick={clearAll}
+            style={{
+              padding: "7px 13px",
+              cursor: "pointer",
+              background: "#7f1d1d",
+              color: "white",
+              border: 0,
+              borderRadius: 5,
+            }}
+          >
+            CLEAR
+          </button>
+
+          <span ref={status} style={{ alignSelf: "center" }}>
+            RECORDING...
+          </span>
+        </div>
+
+        <pre
+          ref={output}
+          style={{
+            marginTop: 9,
+            marginBottom: 0,
+            maxHeight: "55vh",
+            overflow: "auto",
+            whiteSpace: "pre-wrap",
+            userSelect: "text",
+          }}
+        >
+          Waiting for movement...
+        </pre>
+      </div>
+    </Html>
+  );
+}
+

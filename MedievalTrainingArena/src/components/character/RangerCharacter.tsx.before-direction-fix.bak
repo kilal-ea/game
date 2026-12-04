@@ -1,0 +1,514 @@
+import { useEffect, useMemo, useRef } from "react";
+import { useFrame } from "@react-three/fiber";
+import { useGLTF } from "@react-three/drei";
+import * as THREE from "three";
+import { retargetClip } from "three/examples/jsm/utils/SkeletonUtils.js";
+import { CHARACTER_INPUT } from "@/controls/characterInput";
+
+const MODEL_PATH =
+  "/models/male-ranger/RangerCharacter_Merged_Test.glb";
+
+const UAL_PATH = "/models/animations/UAL1_Standard.glb";
+
+const HEAD_PATH =
+  "/models/male-ranger/head-extraction-test/Ranger_Head_Extracted.gltf";
+
+function findSkinnedMesh(
+  scene: THREE.Object3D,
+  expectedName: string
+): THREE.SkinnedMesh | null {
+  let result: THREE.SkinnedMesh | null = null;
+
+  scene.traverse((object) => {
+    const candidate = object as THREE.SkinnedMesh;
+
+    if (candidate.isSkinnedMesh && candidate.name === expectedName) {
+      result = candidate;
+    }
+  });
+
+  return result;
+}
+
+export function RangerCharacter() {
+  const modelGLTF = useGLTF(MODEL_PATH);
+  const ualGLTF = useGLTF(UAL_PATH);
+  const headGLTF = useGLTF(HEAD_PATH);
+
+  const modelScene = modelGLTF.scene;
+  const ualScene = ualGLTF.scene;
+  const headScene = headGLTF.scene;
+
+  const bodyMesh = useMemo(
+    () => findSkinnedMesh(modelScene, "Male_Ranger_Body"),
+    [modelScene]
+  );
+
+  const sourceMesh = useMemo(
+    () => findSkinnedMesh(ualScene, "Mannequin_1"),
+    [ualScene]
+  );
+  useEffect(() => {
+    if (!sourceMesh) return;
+
+    const pelvis = sourceMesh.skeleton.getBoneByName("pelvis");
+    const upperArm = sourceMesh.skeleton.getBoneByName("upperarm_l");
+
+    const ancestry = (bone: THREE.Bone | undefined) => {
+      const names: string[] = [];
+      let current: THREE.Object3D | null = bone ?? null;
+
+      while (current) {
+        names.push(current.name || current.type);
+        current = current.parent;
+      }
+
+      return names;
+    };
+
+    console.log("UAL HIERARCHY TEST:", {
+      sourceMesh: sourceMesh.name,
+      sourceParent: sourceMesh.parent?.name,
+      pelvisExists: !!pelvis,
+      pelvisIsDescendantOfSourceMesh:
+        !!pelvis && sourceMesh.getObjectById(pelvis.id) === pelvis,
+      pelvisIsInUALScene:
+        !!pelvis && ualScene.getObjectById(pelvis.id) === pelvis,
+      pelvisAncestry: ancestry(pelvis),
+      upperArmAncestry: ancestry(upperArm),
+      sourceBoneCount: sourceMesh.skeleton.bones.length,
+    });
+  }, [sourceMesh, ualScene]);
+const attachedMeshes = useMemo(() => {
+    if (!bodyMesh) return [];
+
+    const meshes: THREE.SkinnedMesh[] = [];
+
+    modelScene.traverse((object) => {
+      const mesh = object as THREE.SkinnedMesh;
+
+      if (mesh.isSkinnedMesh) {
+        meshes.push(mesh);
+      }
+    });
+
+    for (const mesh of meshes) {
+      if (mesh !== bodyMesh) {
+        mesh.bind(bodyMesh.skeleton, mesh.bindMatrix);
+      }
+
+      mesh.frustumCulled = false;
+      mesh.visible = true;
+    }
+
+    modelScene.updateMatrixWorld(true);
+
+    console.info("Ranger merged model loaded", {
+      skinnedMeshes: meshes.length,
+      sharedBones: bodyMesh.skeleton.bones.length,
+      sharedSkeleton: true,
+      meshNames: meshes.map((mesh) => mesh.name),
+    });
+
+    return meshes;
+  }, [modelScene, bodyMesh]);
+
+  // Attach the extracted head, eyebrows and eyes to the Ranger skeleton.
+  const headMeshes = useMemo(() => {
+    if (!bodyMesh) return [];
+
+    const meshes: THREE.SkinnedMesh[] = [];
+
+    headScene.traverse((object) => {
+      const mesh = object as THREE.SkinnedMesh;
+
+      if (mesh.isSkinnedMesh) {
+        meshes.push(mesh);
+      }
+    });
+
+    for (const mesh of meshes) {
+      mesh.bind(bodyMesh.skeleton, mesh.bindMatrix);
+      mesh.frustumCulled = false;
+      mesh.visible = true;
+    }
+
+    headScene.updateMatrixWorld(true);
+
+    console.info("Ranger extracted head attached", {
+      meshCount: meshes.length,
+      meshNames: meshes.map((mesh) => mesh.name),
+      sharedSkeleton: meshes.every(
+        (mesh) => mesh.skeleton === bodyMesh.skeleton
+      ),
+      bones: bodyMesh.skeleton.bones.length,
+    });
+
+    return meshes;
+  }, [headScene, bodyMesh]);
+
+  const animationClips = useMemo(() => {
+    if (!bodyMesh || !sourceMesh) return null;
+
+    const names = {
+      idle: "Idle_Loop",
+      walk: "Walk_Loop",
+      sprint: "Sprint_Loop",
+    };
+
+    const clips: Record<string, THREE.AnimationClip> = {};
+
+    try {
+      for (const [key, name] of Object.entries(names)) {
+        const sourceClip =
+          ualGLTF.animations.find((clip) => clip.name === name);
+
+        if (!sourceClip) {
+          console.warn("Ranger animation not found:", name);
+          continue;
+        }
+
+        const retargetedClip = retargetClip(bodyMesh, sourceMesh.skeleton, sourceClip, {
+          hip: "pelvis",
+          preserveBoneMatrix: true,
+          names: Object.fromEntries(
+            bodyMesh.skeleton.bones.map((bone) => [bone.name, bone.name])
+          ),
+        });
+
+        const relevantTracks = (clip: THREE.AnimationClip) =>
+          clip.tracks
+            .filter((track) => /upperarm|thigh|calf|pelvis/i.test(track.name))
+            .map((track) => ({
+              name: track.name,
+              times: Array.from(track.times).slice(0, 6),
+              values: (() => {
+              const size = track.getValueSize();
+              const frames = track.times.length;
+              const sampleFrames = [...new Set([
+                0,
+                Math.floor(frames * 0.2),
+                Math.floor(frames * 0.4),
+                Math.floor(frames * 0.6),
+                Math.floor(frames * 0.8),
+                frames - 1
+              ])];
+
+              return sampleFrames.map((frame) => ({
+                frame,
+                time: Number(track.times[frame].toFixed(3)),
+                value: Array.from(track.values)
+                  .slice(frame * size, (frame + 1) * size)
+                  .map((v) => Number(v.toFixed(4)))
+              }));
+            })(),
+              valueCount: track.values.length,
+            }));
+
+        console.log("SOURCE TRACK VALUES:", key, JSON.stringify({
+          duration: sourceClip.duration,
+          relevantTracks: relevantTracks(sourceClip),
+        }));
+
+        console.log("RETARGETED TRACK VALUES:", key, JSON.stringify({
+          duration: retargetedClip.duration,
+          relevantTracks: relevantTracks(retargetedClip),
+        }));
+
+        clips[key] = retargetedClip;
+      }
+
+      bodyMesh.skeleton.pose();
+      modelScene.updateMatrixWorld(true);
+
+      console.info("========== ANIMATION DIAGNOSTIC ==========");
+
+      for (const [key, clip] of Object.entries(clips)) {
+        console.log("ANIMATION JSON:", JSON.stringify({ key, name: clip.name, duration: clip.duration, tracksCount: clip.tracks.length, tracks: clip.tracks.map((track) => track.name) }));
+      }
+
+      console.log("TARGET BONES JSON:", JSON.stringify(bodyMesh.skeleton.bones.map((bone) => bone.name)));
+
+      console.log("SOURCE BONES JSON:", JSON.stringify(sourceMesh.skeleton.bones.map((bone) => bone.name)));
+
+      console.info("==========================================");
+
+      return clips.idle ? clips : null;
+    } catch (error) {
+      console.error("Ranger animation retargeting failed:", error);
+      return null;
+    }
+  }, [bodyMesh, sourceMesh, ualGLTF.animations, modelScene]);
+    useEffect(() => {
+    if (!bodyMesh || attachedMeshes.length === 0) return;
+
+    modelScene.updateMatrixWorld(true);
+
+    const sceneBox = new THREE.Box3().setFromObject(modelScene);
+
+    console.log("========== RANGER VISUAL DIAGNOSTIC ==========");
+    console.log("Scene visible:", modelScene.visible);
+    console.log("Scene position:", modelScene.position.toArray());
+    console.log("Scene scale:", modelScene.scale.toArray());
+
+    console.log("Scene bounding box:", JSON.stringify({
+      min: sceneBox.min.toArray(),
+      max: sceneBox.max.toArray(),
+      size: sceneBox.getSize(new THREE.Vector3()).toArray(),
+      empty: sceneBox.isEmpty(),
+    }, null, 2));
+
+    const rows = attachedMeshes.map((mesh) => {
+      const worldPosition = mesh.getWorldPosition(new THREE.Vector3());
+      const box = new THREE.Box3().setFromObject(mesh);
+      const materials = Array.isArray(mesh.material)
+        ? mesh.material
+        : [mesh.material];
+
+      return {
+        name: mesh.name,
+        visible: mesh.visible,
+        position: mesh.position.toArray(),
+        worldPosition: worldPosition.toArray(),
+        scale: mesh.scale.toArray(),
+        boundingBoxSize: box.getSize(new THREE.Vector3()).toArray(),
+        boundingBoxEmpty: box.isEmpty(),
+        materialVisible: materials.map((m) => m.visible),
+        materialNames: materials.map((m) => m.name),
+        skeletonBones: mesh.skeleton?.bones.length,
+        usesBodySkeleton: mesh.skeleton === bodyMesh.skeleton,
+      };
+    });
+
+    console.log("MESH DETAILS:", JSON.stringify(rows, null, 2));
+
+    const bindRows = attachedMeshes.map((mesh) => {
+      const ancestors = [];
+      let parent = mesh.parent;
+
+      while (parent) {
+        ancestors.push({
+          name: parent.name,
+          type: parent.type,
+          position: parent.position.toArray(),
+          scale: parent.scale.toArray(),
+        });
+        parent = parent.parent;
+      }
+
+      return {
+        name: mesh.name,
+        bindMatrix: mesh.bindMatrix.elements,
+        bindMatrixInverse: mesh.bindMatrixInverse.elements,
+        matrixWorld: mesh.matrixWorld.elements,
+        skeletonRoot: mesh.skeleton.bones[0]?.name,
+        parentChain: ancestors,
+      };
+    });
+
+    console.log("RANGER BIND MATRIX DETAILS:", JSON.stringify(bindRows, null, 2));
+    console.table(bindRows.map((row) => ({
+      mesh: row.name,
+      parentChain: row.parentChain.map((p) =>
+        `${p.name || "(unnamed)"}: pos=${p.position.join(",")} scale=${p.scale.join(",")}`
+      ).join(" -> "),
+      bindPosition: row.bindMatrix.slice(12, 15).join(","),
+      inverseBindPosition: row.bindMatrixInverse.slice(12, 15).join(","),
+      worldPosition: row.matrixWorld.slice(12, 15).join(","),
+    })));
+
+    console.table(attachedMeshes.map((mesh) => {
+      const materials = Array.isArray(mesh.material)
+        ? mesh.material
+        : [mesh.material];
+
+      return {
+        mesh: mesh.name,
+        materials: materials.map((m) => m.name).join(", "),
+        opacity: materials.map((m) => m.opacity).join(", "),
+        transparent: materials.map((m) => m.transparent).join(", "),
+        side: materials.map((m) => m.side).join(", "),
+        color: materials.map((m) => (m as THREE.MeshStandardMaterial).color?.getHexString?.() ?? "none").join(", "),
+        hasMap: materials.map((m) => Boolean((m as THREE.MeshStandardMaterial).map)).join(", "),
+        alphaTest: materials.map((m) => m.alphaTest).join(", "),
+      };
+    }));
+
+    console.log("BODY SKELETON INVERSE BIND MATRICES:", JSON.stringify(
+      bodyMesh.skeleton.boneInverses.slice(0, 5).map((matrix, index) => ({
+        bone: bodyMesh.skeleton.bones[index]?.name,
+        matrix: matrix.elements,
+      })),
+      null,
+      2
+    ));
+    console.log("Body skeleton root:", bodyMesh.skeleton.bones[0]?.name);
+
+    console.log("Body skeleton first bones:", JSON.stringify(
+      bodyMesh.skeleton.bones.slice(0, 10).map((bone) => ({
+        name: bone.name,
+        position: bone.getWorldPosition(new THREE.Vector3()).toArray(),
+      })),
+      null,
+      2
+    ));
+
+    console.log("==============================================");
+  }, [modelScene, bodyMesh, attachedMeshes]);
+  const characterRoot = useRef<THREE.Group>(null);
+  const activeAction = useRef<THREE.AnimationAction | null>(null);
+  const currentAnimation = useRef("idle");
+const animationProbe = useRef({ elapsed: 0 });
+
+  const mixer = useMemo(() => {
+    if (!bodyMesh || !animationClips) return null;
+    return new THREE.AnimationMixer(bodyMesh);
+  }, [bodyMesh, animationClips]);
+
+  useEffect(() => {
+    if (!mixer || !animationClips) return;
+
+    const idleAction = mixer.clipAction(animationClips.idle);
+    idleAction.reset();
+    idleAction.play();
+
+    activeAction.current = idleAction;
+    currentAnimation.current = "idle";
+
+    return () => {
+      mixer.stopAllAction();
+      activeAction.current = null;
+      mixer.uncacheRoot(bodyMesh!);
+    };
+  }, [mixer, animationClips, bodyMesh]);
+
+  useFrame((_, delta) => {
+    const root = characterRoot.current;
+    const dt = Math.min(delta, 0.05);
+
+    if (root) {
+      const turnSpeed = 2.1;
+
+      if (CHARACTER_INPUT.turnLeft) {
+        root.rotation.y += turnSpeed * dt;
+      }
+
+      if (CHARACTER_INPUT.turnRight) {
+        root.rotation.y -= turnSpeed * dt;
+      }
+
+      const direction =
+        Number(CHARACTER_INPUT.forward) -
+        Number(CHARACTER_INPUT.backward);
+
+      const moving = direction !== 0;
+      const running = moving && CHARACTER_INPUT.sprint;
+      const speed = running ? 4.2 : 1.8;
+
+      if (moving) {
+        root.translateZ(-direction * speed * dt);
+      }
+
+      // Keep the character inside the 20m training arena.
+      root.position.x = THREE.MathUtils.clamp(root.position.x, -8.5, 8.5);
+      root.position.z = THREE.MathUtils.clamp(root.position.z, -8.5, 8.5);
+
+      const desiredAnimation = running
+        ? "sprint"
+        : moving
+          ? "walk"
+          : "idle";
+
+      if (
+        mixer &&
+        animationClips &&
+        desiredAnimation !== currentAnimation.current
+      ) {
+        const clip = animationClips[desiredAnimation];
+
+        if (clip) {
+          const nextAction = mixer.clipAction(clip);
+          nextAction.reset();
+          nextAction.fadeIn(0.2).play();
+          activeAction.current?.fadeOut(0.2);
+
+          activeAction.current = nextAction;
+          currentAnimation.current = desiredAnimation;
+        }
+      }
+    }
+
+    mixer?.update(dt);
+
+  if (mixer && bodyMesh) {
+    animationProbe.current.elapsed += dt;
+
+    if (animationProbe.current.elapsed >= 1) {
+      animationProbe.current.elapsed = 0;
+
+      const boneNames = [
+        "pelvis",
+        "upperarm_l",
+        "upperarm_r",
+        "thigh_l",
+        "calf_l",
+        "thigh_r",
+        "calf_r"
+      ];
+
+      const boneRotations = Object.fromEntries(
+        boneNames.map((name) => {
+          const bone = bodyMesh!.skeleton.getBoneByName(name);
+
+          return [
+            name,
+            bone
+              ? bone.quaternion.toArray().map((v) => Number(v.toFixed(3)))
+              : "MISSING"
+          ];
+        })
+      );
+
+      console.log(
+        "ANIMATION LIVE PROBE:",
+        JSON.stringify({
+          animation: currentAnimation.current,
+          mixerTime: Number(mixer.time.toFixed(2)),
+          actionWeight: activeAction.current?.getEffectiveWeight(),
+          boneRotations
+        })
+      );
+    }
+  }
+  });
+  if (
+    !bodyMesh ||
+    !sourceMesh ||
+    !animationClips ||
+    attachedMeshes.length === 0 ||
+    headMeshes.length === 0
+  ) {
+    return null;
+  }
+
+  return (
+    <group ref={characterRoot} position={[2, 0, 0]}>
+      <primitive object={modelScene} />
+      <primitive object={headScene} />
+    </group>
+  );
+}
+
+useGLTF.preload(MODEL_PATH);
+useGLTF.preload(UAL_PATH);
+useGLTF.preload(HEAD_PATH);
+
+
+
+
+
+
+
+
+
+
